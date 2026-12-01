@@ -14,8 +14,29 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.OscarApp"
         android:usesCleartextTraffic="true">
+
         <activity
-            android:name=".MainActivity"
+            android:name=".controller.BoasVindasActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".controller.FilmesActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".controller.DetalheFilmeActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".controller.DiretoresActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".controller.ConfirmarVotoActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".controller.LoginActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
