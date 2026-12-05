@@ -19,6 +19,17 @@ app.use(express.json());
 require('./login')(app, db);
 require('./voto')(app, db);
 
+app.use((req, res) => {
+    res.status(404).json({ erro: 'Endereço não encontrado' });
+});
+
+app.use((err, req, res, next) => {
+    if (err.type === 'entity.parse.failed') {
+        return res.status(400).json({ erro: 'JSON inválido' });
+    }
+    res.status(500).json({ erro: 'Erro no servidor' });
+});
+
 app.listen(3000, () => {
     console.log('Sistema Central rodando na porta 3000');
 });

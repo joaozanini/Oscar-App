@@ -5,12 +5,14 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="24dp"
     tools:context=".controller.ConfirmarVotoActivity">
 
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginStart="24dp"
+        android:layout_marginTop="24dp"
+        android:layout_marginEnd="24dp"
         android:gravity="center"
         android:text="Confirmar Voto"
         android:textSize="24sp"
@@ -20,7 +22,9 @@
         android:id="@+id/tvFilme"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginStart="24dp"
         android:layout_marginTop="24dp"
+        android:layout_marginEnd="24dp"
         android:text="Filme: "
         android:textSize="18sp" />
 
@@ -28,7 +32,9 @@
         android:id="@+id/tvDiretor"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginStart="24dp"
         android:layout_marginTop="8dp"
+        android:layout_marginEnd="24dp"
         android:text="Diretor: "
         android:textSize="18sp" />
 
@@ -36,7 +42,9 @@
         android:id="@+id/etToken"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginStart="24dp"
         android:layout_marginTop="24dp"
+        android:layout_marginEnd="24dp"
         android:hint="Token de votação"
         android:inputType="number" />
 
@@ -44,7 +52,9 @@
         android:id="@+id/btnConfirmar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginStart="24dp"
         android:layout_marginTop="16dp"
+        android:layout_marginEnd="24dp"
         android:onClick="confirmar"
         android:text="Confirmar Voto" />
 
@@ -60,7 +70,9 @@
         android:id="@+id/tvStatus"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginStart="24dp"
         android:layout_marginTop="16dp"
+        android:layout_marginEnd="24dp"
         android:gravity="center"
         android:textSize="16sp" />
 </LinearLayout>
