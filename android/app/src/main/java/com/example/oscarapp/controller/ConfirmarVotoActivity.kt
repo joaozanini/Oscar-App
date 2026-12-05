@@ -109,7 +109,7 @@ class ConfirmarVotoActivity : AppCompatActivity() {
                 Log.e("ConfirmarVotoActivity", "Voto recusado pelo servidor", e)
                 val mensagem = lerErro(e)
                 when (e.code()) {
-                    401 -> mostrarDialogo("Falha", "Token inválido. $mensagem")
+                    401 -> mostrarDialogo("Falha", "Token inválido.")
                     400 -> mostrarDialogo("Falha", mensagem)
                     else -> mostrarDialogo("Falha", "Erro no servidor. Tente novamente.")
                 }

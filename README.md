@@ -13,7 +13,7 @@ Node.js com Express e SQLite (`better-sqlite3`). O banco é o arquivo `backend/o
 
 ### Como subir
 
-Requer Node.js 20 ou mais novo.
+Requer Node.js 22 ou mais novo.
 
 ```bash
 cd backend
@@ -41,7 +41,7 @@ O endereço do backend fica em um lugar só: `android/app/src/main/java/com/exam
 
 ### Endpoints
 
-Todas as requisições e respostas são JSON.
+Todas as requisições e respostas são JSON. Corpo que não é JSON válido recebe `400` com `{ "erro": "JSON inválido" }`, e endereço que não existe recebe `404` com `{ "erro": "Endereço não encontrado" }`.
 
 **POST /login**
 
