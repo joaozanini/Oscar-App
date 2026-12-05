@@ -59,10 +59,20 @@ class LoginActivity : AppCompatActivity() {
         val login = etLogin.text.toString().trim()
         val senha = etSenha.text.toString()
 
-        if (login.isNotEmpty() && senha.isNotEmpty()) {
+        var valido = true
+
+        if (login.isEmpty()) {
+            etLogin.error = "Informe o login"
+            valido = false
+        }
+
+        if (senha.isEmpty()) {
+            etSenha.error = "Informe a senha"
+            valido = false
+        }
+
+        if (valido) {
             fazerLogin(login, senha)
-        } else {
-            Toast.makeText(this, "Informe o login e a senha", Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -74,7 +84,16 @@ class LoginActivity : AppCompatActivity() {
                     backendApi.login(LoginRequest(login, senha))
                 }
 
-                atualizarVotoLocal(login, resposta)
+                try {
+                    atualizarVotoLocal(login, resposta)
+                } catch (e: Exception) {
+                    // o backend respondeu, quem falhou foi o servidor do professor
+                    Log.e("LoginActivity", "Erro ao carregar filmes e diretores", e)
+                    Toast.makeText(this@LoginActivity,
+                        "Não foi possível carregar os filmes e diretores. Tente novamente.",
+                        Toast.LENGTH_SHORT).show()
+                    return@launch
+                }
 
                 etSenha.setText("")
 
