@@ -9,8 +9,11 @@ import com.example.oscarapp.R
 
 import android.content.Intent
 import android.view.View
+import android.widget.TextView
 
 class BoasVindasActivity : AppCompatActivity() {
+    private lateinit var tvBoasVindas: TextView
+    private lateinit var tvToken: TextView
     private var login: String = ""
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -25,9 +28,17 @@ class BoasVindasActivity : AppCompatActivity() {
             insets
         }
 
+        tvBoasVindas = findViewById(R.id.tvBoasVindas)
+        tvToken = findViewById(R.id.tvToken)
+
         val bundle = intent.extras
         if (bundle != null) {
             login = bundle.getString("login").toString()
+            val nome = bundle.getString("nome")
+            val token = bundle.getInt("token")
+
+            tvBoasVindas.text = "Bem-vindo(a), $nome"
+            tvToken.text = "Seu token de votação: $token"
         }
     }
 
