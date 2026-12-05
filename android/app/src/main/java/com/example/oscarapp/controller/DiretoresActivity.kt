@@ -15,14 +15,13 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
 import com.example.oscarapp.R
 import com.example.oscarapp.api.ProfessorApi
+import com.example.oscarapp.api.RetrofitConfig
 import com.example.oscarapp.data.dao.VotoDAO
 import com.example.oscarapp.model.Diretor
 import com.example.oscarapp.model.Voto
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import retrofit2.Retrofit
-import retrofit2.converter.gson.GsonConverterFactory
 
 class DiretoresActivity : AppCompatActivity() {
 
@@ -34,13 +33,7 @@ class DiretoresActivity : AppCompatActivity() {
 
     private var login: String = ""
 
-    private val professorApi: ProfessorApi by lazy {
-        Retrofit.Builder()
-            .baseUrl("http://200.236.3.97/")
-            .addConverterFactory(GsonConverterFactory.create())
-            .build()
-            .create(ProfessorApi::class.java)
-    }
+    private val professorApi: ProfessorApi = RetrofitConfig.professorApi
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

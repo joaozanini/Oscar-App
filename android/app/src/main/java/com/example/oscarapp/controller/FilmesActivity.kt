@@ -15,11 +15,10 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.oscarapp.R
 import com.example.oscarapp.adapter.FilmeAdapter
 import com.example.oscarapp.api.ProfessorApi
+import com.example.oscarapp.api.RetrofitConfig
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import retrofit2.Retrofit
-import retrofit2.converter.gson.GsonConverterFactory
 
 class FilmesActivity : AppCompatActivity() {
 
@@ -27,13 +26,7 @@ class FilmesActivity : AppCompatActivity() {
     private lateinit var progressBar: ProgressBar
     private var login: String = ""
 
-    private val professorApi: ProfessorApi by lazy {
-        Retrofit.Builder()
-            .baseUrl("http://200.236.3.97/")
-            .addConverterFactory(GsonConverterFactory.create())
-            .build()
-            .create(ProfessorApi::class.java)
-    }
+    private val professorApi: ProfessorApi = RetrofitConfig.professorApi
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

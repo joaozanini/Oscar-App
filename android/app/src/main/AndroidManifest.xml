@@ -17,26 +17,32 @@
 
         <activity
             android:name=".controller.BoasVindasActivity"
+            android:screenOrientation="portrait"
             android:exported="false" />
 
         <activity
             android:name=".controller.FilmesActivity"
+            android:screenOrientation="portrait"
             android:exported="false" />
 
         <activity
             android:name=".controller.DetalheFilmeActivity"
+            android:screenOrientation="portrait"
             android:exported="false" />
 
         <activity
             android:name=".controller.DiretoresActivity"
+            android:screenOrientation="portrait"
             android:exported="false" />
 
         <activity
             android:name=".controller.ConfirmarVotoActivity"
+            android:screenOrientation="portrait"
             android:exported="false" />
 
         <activity
             android:name=".controller.LoginActivity"
+            android:screenOrientation="portrait"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

@@ -15,6 +15,7 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
 import com.example.oscarapp.R
 import com.example.oscarapp.api.BackendApi
+import com.example.oscarapp.api.RetrofitConfig
 import com.example.oscarapp.data.dao.VotoDAO
 import com.example.oscarapp.model.Voto
 import com.example.oscarapp.model.VotoRequest
@@ -23,8 +24,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
 import retrofit2.HttpException
-import retrofit2.Retrofit
-import retrofit2.converter.gson.GsonConverterFactory
 
 class ConfirmarVotoActivity : AppCompatActivity() {
     private lateinit var tvFilme: TextView
@@ -58,11 +57,7 @@ class ConfirmarVotoActivity : AppCompatActivity() {
 
         login = intent.getStringExtra("login") ?: ""
 
-        val retrofit = Retrofit.Builder()
-            .baseUrl("http://10.0.2.2:3000/")
-            .addConverterFactory(GsonConverterFactory.create())
-            .build()
-        backendApi = retrofit.create(BackendApi::class.java)
+        backendApi = RetrofitConfig.backendApi
 
         carregarVoto()
     }
