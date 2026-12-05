@@ -1,0 +1,10 @@
+DS151 – Desenvolvimento para Dispositivos Móveis (UFPR)
+Trabalho final – Oscar App
+
+Integrantes:
+Lucas Sarnacki Guiraud – GRR20241773
+Felipe Matheus Laskos – GRR20241326
+João Vitor Zanini Pedro – GRR20242373
+
+Repositório no GitHub:
+https://github.com/joaozanini/Oscar-App
