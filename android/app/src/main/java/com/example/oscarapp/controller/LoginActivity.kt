@@ -16,6 +16,7 @@ import androidx.lifecycle.lifecycleScope
 import com.example.oscarapp.R
 import com.example.oscarapp.api.BackendApi
 import com.example.oscarapp.api.ProfessorApi
+import com.example.oscarapp.api.RetrofitConfig
 import com.example.oscarapp.data.dao.VotoDAO
 import com.example.oscarapp.model.LoginRequest
 import com.example.oscarapp.model.LoginResponse
@@ -24,8 +25,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import retrofit2.HttpException
-import retrofit2.Retrofit
-import retrofit2.converter.gson.GsonConverterFactory
 
 class LoginActivity : AppCompatActivity() {
     private lateinit var etLogin: EditText
@@ -52,29 +51,28 @@ class LoginActivity : AppCompatActivity() {
         progressBar = findViewById(R.id.progressBar)
         votoDAO = VotoDAO(this)
 
-        val retrofitBackend = Retrofit.Builder()
-            .baseUrl("http://10.0.2.2:3000/")
-            .addConverterFactory(GsonConverterFactory.create())
-            .build()
-
-        backendApi = retrofitBackend.create(BackendApi::class.java)
-
-        val retrofitProfessor = Retrofit.Builder()
-            .baseUrl("http://200.236.3.97/")
-            .addConverterFactory(GsonConverterFactory.create())
-            .build()
-
-        professorApi = retrofitProfessor.create(ProfessorApi::class.java)
+        backendApi = RetrofitConfig.backendApi
+        professorApi = RetrofitConfig.professorApi
     }
 
     fun entrar(view: View) {
         val login = etLogin.text.toString().trim()
         val senha = etSenha.text.toString()
 
-        if (login.isNotEmpty() && senha.isNotEmpty()) {
+        var valido = true
+
+        if (login.isEmpty()) {
+            etLogin.error = "Informe o login"
+            valido = false
+        }
+
+        if (senha.isEmpty()) {
+            etSenha.error = "Informe a senha"
+            valido = false
+        }
+
+        if (valido) {
             fazerLogin(login, senha)
-        } else {
-            Toast.makeText(this, "Informe o login e a senha", Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -86,7 +84,16 @@ class LoginActivity : AppCompatActivity() {
                     backendApi.login(LoginRequest(login, senha))
                 }
 
-                atualizarVotoLocal(login, resposta)
+                try {
+                    atualizarVotoLocal(login, resposta)
+                } catch (e: Exception) {
+                    // o backend respondeu, quem falhou foi o servidor do professor
+                    Log.e("LoginActivity", "Erro ao carregar filmes e diretores", e)
+                    Toast.makeText(this@LoginActivity,
+                        "Não foi possível carregar os filmes e diretores. Tente novamente.",
+                        Toast.LENGTH_SHORT).show()
+                    return@launch
+                }
 
                 etSenha.setText("")
 
