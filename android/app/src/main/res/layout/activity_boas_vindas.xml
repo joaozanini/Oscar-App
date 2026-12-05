@@ -7,32 +7,81 @@
     android:orientation="vertical"
     tools:context=".controller.BoasVindasActivity">
 
+    <ImageView
+        android:id="@+id/ivTrofeu"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="24dp"
+        android:layout_weight="1"
+        android:contentDescription="Troféu do Oscar"
+        android:src="@drawable/trofeu" />
+
+    <TextView
+        android:id="@+id/tvBoasVindas"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="24dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="24dp"
+        android:gravity="center"
+        android:text="Bem-vindo(a)"
+        android:textSize="24sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/tvToken"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="24dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="24dp"
+        android:gravity="center"
+        android:text="Seu token de votação:"
+        android:textSize="20sp" />
+
     <Button
         android:id="@+id/btnVotarFilme"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginStart="24dp"
+        android:layout_marginTop="24dp"
+        android:layout_marginEnd="24dp"
         android:onClick="votarFilme"
-        android:text="Votar Filme" />
+        android:text="Votar Filme"
+        android:textSize="16sp" />
 
     <Button
         android:id="@+id/btnVotarDiretor"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginStart="24dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="24dp"
         android:onClick="votarDiretor"
-        android:text="Votar Diretor" />
+        android:text="Votar Diretor"
+        android:textSize="16sp" />
 
     <Button
         android:id="@+id/btnConfirmarVoto"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginStart="24dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="24dp"
         android:onClick="confirmarVoto"
-        android:text="Confirmar Voto" />
+        android:text="Confirmar Voto"
+        android:textSize="16sp" />
 
     <Button
         android:id="@+id/btnSair"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginStart="24dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="24dp"
+        android:layout_marginBottom="24dp"
         android:onClick="sair"
-        android:text="Sair" />
+        android:text="Sair"
+        android:textSize="16sp" />
 
 </LinearLayout>
